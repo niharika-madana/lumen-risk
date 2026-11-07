@@ -1,9 +1,9 @@
 # Weekly updates
 
-Team: Niharika Madana (N), [Teammate] (T)
+Team: Niharika Madana and Maxwell Greenspoon, working jointly
 Submission: Fri 27 Nov 2026 · Plan: project roadmap doc · Design: Proposal v3
 
-Status key: [ ] to do · [~] in progress · [x] done · [-] dropped (say why)
+Status key: [ ] to do · [~] in progress (add your initials) · [x] done · [-] dropped (say why)
 
 ---
 
@@ -13,19 +13,20 @@ Status key: [ ] to do · [~] in progress · [x] done · [-] dropped (say why)
 
 ### Tasks
 
-| # | Task | Owner | Status | Notes |
-| --- | --- | --- | --- | --- |
-| 1 | Commit project scaffold to the repo and push | N | [ ] | |
-| 2 | T clones the repo, installs requirements, sets his own USER_AGENT locally | T | [ ] | Do not commit personal emails in config.py |
-| 3 | Date amendment 01 and send it with the scope email to the advisor | N | [ ] | Must go before any Revelio data is viewed |
-| 4 | Agree the coding split and blinding rule (see Decisions) | N + T | [ ] | |
-| 5 | Download the FFIEC Large Holding Companies list for 31 Dec 2016 into `data/raw/ffiec/` | N | [ ] | |
-| 6 | `population.py filter`, review flags, fill include / exclusion_reason | N | [ ] | |
-| 7 | `edgar_pull.py match`, confirm CIKs by hand | T | [ ] | |
-| 8 | `population.py check` and record the population count below | N | [ ] | |
-| 9 | Log the savings and loan holding company decision | N | [ ] | Recommendation: exclude |
-| 10 | Pick 3 pilot banks (~$15bn, ~$40bn, ~$80bn; one merged after 2016) | N + T | [ ] | |
-| 11 | Both read codebook v0.1 end to end and note unclear rules | N + T | [ ] | Before coding starts, not during |
+| # | Task | Status | Notes |
+| --- | --- | --- | --- |
+| 1 | Commit project scaffold to the repo and push | [x] | Pushed 7 Nov (38abeff); LICENSE merged from GitHub |
+| 2 | Add collaborator access; clone and set up on the second laptop | [ ] | Set SEC_USER_AGENT in the shell, never in config.py |
+| 3 | Date amendment 01 and send it with the scope email to the advisor | [ ] | Must go before any Revelio data is viewed |
+| 4 | Review amendment 02 (forward-looking activity replaces RQ4) and send with 01 | [ ] | Advisor's request; must go before any coding |
+| 5 | Agree the coding split and blinding rule (see Decisions) | [ ] | |
+| 6 | Download the FFIEC Large Holding Companies list for 31 Dec 2016 into `data/raw/ffiec/` | [ ] | |
+| 7 | `population.py filter`, review flags, fill include / exclusion_reason | [ ] | |
+| 8 | `edgar_pull.py match`, confirm CIKs by hand | [ ] | |
+| 9 | `population.py check` and record the population count below | [ ] | |
+| 10 | Log the savings and loan holding company decision | [ ] | Recommendation: exclude |
+| 11 | Pick 3 pilot banks (~$15bn, ~$40bn, ~$80bn; one merged after 2016) | [ ] | |
+| 12 | Read codebook v0.1 end to end and note unclear rules | [ ] | Before coding starts, not during |
 
 ### Numbers
 
@@ -39,7 +40,8 @@ Status key: [ ] to do · [~] in progress · [x] done · [-] dropped (say why)
 
 ### Decisions this week
 
-- Second coding: N and T each code half of the core; each blind-codes 20% of the other's half. Neither sees the other's codes for those bank-years until both are done. Disagreements are discussed only after `reliability.py` runs.
+- Cross-coding: we split the core banks between us by size band, and each blind-codes 20% of the other's banks. Neither of us sees the other's codes for those bank-years until both are done. Disagreements are discussed only after `reliability.py` runs.
+- RQ4 replaced by forward-looking risk activity, at the advisor's request (amendment 02).
 - Savings and loan holding companies: ____
 
 ### Blockers
