@@ -1,0 +1,14 @@
+# Raw downloads are large and rebuildable from the scripts; keep them out of git
+data/raw/edgar/*
+!data/raw/edgar/.gitkeep
+data/raw/revelio/*
+!data/raw/revelio/.gitkeep
+# WRDS licence: never commit Revelio extracts
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+
+# Advisor presentations: shared privately, not for the repo
+docs/reference/
+*.pptx

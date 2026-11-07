@@ -1,0 +1,9 @@
+pandas
+openpyxl
+requests
+scikit-learn
+scipy
+statsmodels
+firthlogist
+beautifulsoup4
+lxml
