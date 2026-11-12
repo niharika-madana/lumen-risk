@@ -19,7 +19,7 @@ Set the SEC_USER_AGENT environment variable before running (see config.py).
 """
 
 import csv
-import difflib
+import re
 import hashlib
 import sys
 import time
@@ -50,32 +50,54 @@ def get(url):
 
 # ---------- step 1: CIK matching ----------
 
+LOOKUP_URL = "https://www.sec.gov/Archives/edgar/cik-lookup-data.txt"
+LOOKUP_CACHE = OUT_DIR / "cik-lookup-data.txt"
+DROP_WORDS = {"INC", "INCORPORATED", "CORP", "CORPORATION", "CO", "COMPANY", "LLC",
+              "LTD", "THE", "HOLDING", "HOLDINGS", "GROUP", "NA", "DE", "MHC"}
+
+
+def normalise(name):
+    """Upper-case, '&' -> AND, strip punctuation and legal suffixes."""
+    s = re.sub(r"[^A-Z0-9 ]", " ", name.upper().replace("&", " AND "))
+    return " ".join(w for w in s.split() if w not in DROP_WORDS)
+
+
 def load_cik_lookup():
-    """All EDGAR entity names with CIKs, including companies no longer listed."""
-    text = get("https://www.sec.gov/Archives/edgar/cik-lookup-data.txt").text
-    names = {}
-    for line in text.splitlines():
-        # format: NAME:CIK:
-        parts = line.rstrip(":").rsplit(":", 1)
+    """All EDGAR entity names with CIKs, including companies no longer listed.
+    Downloaded once (tens of MB) and cached in data/raw/edgar/."""
+    if not LOOKUP_CACHE.exists():
+        print("Downloading the SEC company list once (large file, about a minute)...")
+        LOOKUP_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        LOOKUP_CACHE.write_bytes(get(LOOKUP_URL).content)
+    by_norm = {}                      # normalised name -> list of (EDGAR name, CIK)
+    for line in LOOKUP_CACHE.read_text(encoding="latin-1").splitlines():
+        parts = line.rstrip(":").rsplit(":", 1)       # format: NAME:CIK:
         if len(parts) == 2 and parts[1].strip().isdigit():
-            names[parts[0].strip().upper()] = int(parts[1])
-    return names
+            by_norm.setdefault(normalise(parts[0]), []).append((parts[0].strip(), int(parts[1])))
+    by_norm.pop("", None)
+    print(f"Loaded {len(by_norm):,} distinct company names.")
+    return by_norm
 
 
 def match(banks_csv):
-    lookup = load_cik_lookup()
-    all_names = list(lookup)
-    rows = list(csv.DictReader(open(banks_csv, newline="", encoding="utf-8")))
+    from rapidfuzz import fuzz, process   # fast C matcher; difflib is far too slow here
+    by_norm = load_cik_lookup()
+    keys = list(by_norm)
+    rows = [r for r in csv.DictReader(open(banks_csv, newline="", encoding="utf-8"))
+            if r.get("include", "1").strip() in ("1", "")]
     out = Path(banks_csv).with_name("banks_cik_candidates.csv")
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["bank_name", "rssd_id", "candidate_name", "candidate_cik", "similarity"])
-        for row in rows:
-            name = row["bank_name"].upper()
-            for cand in difflib.get_close_matches(name, all_names, n=5, cutoff=0.6):
-                score = difflib.SequenceMatcher(None, name, cand).ratio()
-                w.writerow([row["bank_name"], row.get("rssd_id", ""), cand,
-                            lookup[cand], f"{score:.2f}"])
+        w.writerow(["bank_name", "rssd_id", "candidate_name", "candidate_cik", "score"])
+        for i, row in enumerate(rows, 1):
+            hits = process.extract(normalise(row["bank_name"]), keys,
+                                   scorer=fuzz.token_sort_ratio, limit=5, score_cutoff=75)
+            if not hits:
+                w.writerow([row["bank_name"], row.get("rssd_id", ""), "NO MATCH", "", ""])
+            for key, score, _ in hits:
+                for edgar_name, cik in by_norm[key]:
+                    w.writerow([row["bank_name"], row.get("rssd_id", ""), edgar_name, cik, round(score)])
+            print(f"[{i}/{len(rows)}] {row['bank_name']}: {len(hits)} candidates")
     print(f"Wrote {out}. Confirm each CIK by hand before running 'pull'.")
 
 

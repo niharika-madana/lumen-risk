@@ -39,11 +39,34 @@ NONBANK_HINTS = ["SECURITIES", "BROKER", "INVESTMENT", "EXPRESS", "CARD",
 
 
 def read_ffiec(path):
-    """Read the FFIEC download and return Name, RSSD ID, Location, Total Assets."""
+    """Read an FFIEC download and return name, rssd_id, location, total_assets.
+
+    Accepts either:
+      - the Large Holding Companies CSV (Rank, Name, RSSD ID, Location, Total Assets*), or
+      - an FR Y-9C bulk file from NIC "Financial Data Download" (caret-delimited,
+        mnemonic headers: RSSD9001 = ID, RSSD9017 = name, BHCK2170 = total assets).
+    """
     p = Path(path)
-    df = pd.read_excel(p) if p.suffix.lower() in (".xls", ".xlsx") else pd.read_csv(p)
-    # Normalise headers: "Total Assets*" -> "total_assets", "RSSD ID" -> "rssd_id"
-    df.columns = [re.sub(r"[^a-z]+", "_", c.lower()).strip("_") for c in df.columns]
+    if p.suffix.lower() in (".xls", ".xlsx"):
+        df = pd.read_excel(p)
+    else:
+        first = p.read_text(encoding="latin-1", errors="replace").split("\n", 1)[0]
+        sep = "^" if "^" in first else ("\t" if "\t" in first else ",")
+        df = pd.read_csv(p, sep=sep, dtype=str, encoding="latin-1", low_memory=False)
+
+    cols_upper = {c.strip().upper(): c for c in df.columns}
+    if "BHCK2170" in cols_upper:            # FR Y-9C bulk format
+        city = df[cols_upper["RSSD9130"]].str.strip() if "RSSD9130" in cols_upper else ""
+        state = df[cols_upper["RSSD9200"]].str.strip() if "RSSD9200" in cols_upper else ""
+        df = pd.DataFrame({
+            "name": df[cols_upper.get("RSSD9017", cols_upper.get("RSSD9010"))],
+            "rssd_id": df[cols_upper["RSSD9001"]],
+            "location": city + ", " + state if "RSSD9130" in cols_upper else "",
+            "total_assets": df[cols_upper["BHCK2170"]],
+        })
+    else:
+        # Normalise headers: "Total Assets*" -> "total_assets", "RSSD ID" -> "rssd_id"
+        df.columns = [re.sub(r"[^a-z0-9]+", "_", c.lower()).strip("_") for c in df.columns]
     needed = {"name", "rssd_id", "total_assets"}
     missing = needed - set(df.columns)
     if missing:
@@ -51,6 +74,9 @@ def read_ffiec(path):
     df["total_assets"] = pd.to_numeric(
         df["total_assets"].astype(str).str.replace(r"[,$\s]", "", regex=True),
         errors="coerce")
+    # Bulk files can carry a second header row of descriptions; drop non-numeric rows.
+    df = df.dropna(subset=["total_assets"])
+    df = df.drop_duplicates(subset=["rssd_id"])
     return df
 
 
@@ -80,7 +106,7 @@ def filter_step(path):
     out.to_csv(BANKS_CSV, index=False)
 
     flagged = (out["flag_foreign"] != "") | (out["flag_nonbank"] != "")
-    print(f"FFIEC list: {total} holding companies above $10bn")
+    print(f"Holding companies in the file: {total}")
     print(f"In the $10-100bn band: {len(out)}")
     print(f"Flagged for review: {flagged.sum()}")
     print("Wrote banks.csv. Review flags, fill include / exclusion_reason, then match CIKs.")

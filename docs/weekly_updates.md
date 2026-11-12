@@ -20,9 +20,9 @@ Status key: [ ] to do · [~] in progress (add your initials) · [x] done · [-] 
 | 3 | Date amendment 01 and send it with the scope email to the advisor | [ ] | Must go before any Revelio data is viewed |
 | 4 | Review amendment 02 (forward-looking activity replaces RQ4) and send with 01 | [ ] | Advisor's request; must go before any coding |
 | 5 | Agree the coding split and blinding rule (see Decisions) | [ ] | |
-| 6 | Download the FFIEC Large Holding Companies list for 31 Dec 2016 into `data/raw/ffiec/` | [ ] | |
-| 7 | `population.py filter`, review flags, fill include / exclusion_reason | [ ] | |
-| 8 | `edgar_pull.py match`, confirm CIKs by hand | [ ] | |
+| 6 | Download 2016 Q4 holding company data into `data/raw/ffiec/` | [x] | Large HC list starts 2021; used FR Y-9C bulk file BHCF20161231 instead |
+| 7 | `population.py filter`, review flags, fill include / exclusion_reason | [~] | Proposals written from Y-9C codes; confirm and set decision_status |
+| 8 | `edgar_pull.py match`, confirm CIKs by hand | [~] | 56 of 59 CIKs filled with a confidence level; 9 low-confidence to verify |
 | 9 | `population.py check` and record the population count below | [ ] | |
 | 10 | Log the savings and loan holding company decision | [ ] | Recommendation: exclude |
 | 11 | Pick 3 pilot banks (~$15bn, ~$40bn, ~$80bn; one merged after 2016) | [ ] | |
@@ -32,9 +32,9 @@ Status key: [ ] to do · [~] in progress (add your initials) · [x] done · [-] 
 
 | Measure | Value |
 | --- | --- |
-| FFIEC holding companies above $10bn (2016 Q4) | |
-| In the $10-100bn band | |
-| Excluded after review (with reasons in banks.csv) | |
+| Holding companies filing FR Y-9C (2016 Q4) | 646 |
+| In the $10-100bn band | 76 |
+| Excluded after review (proposed) | 17: 4 foreign-owned, 8 not banking-led, 5 savings and loan HCs |
 | SEC-listed population | |
 | Pilot banks | |
 

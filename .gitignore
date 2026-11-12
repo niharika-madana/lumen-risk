@@ -12,3 +12,7 @@ __pycache__/
 # Advisor presentations: shared privately, not for the repo
 docs/reference/
 *.pptx
+
+# FFIEC bulk files are large and re-downloadable (NIC Financial Data Download)
+data/raw/ffiec/*
+!data/raw/ffiec/.gitkeep

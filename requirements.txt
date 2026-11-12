@@ -7,3 +7,4 @@ statsmodels
 firthlogist
 beautifulsoup4
 lxml
+rapidfuzz
