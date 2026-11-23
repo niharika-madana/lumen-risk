@@ -41,7 +41,7 @@ IBERIABANK CORPORATION,2291914,"LAFAYETTE, LA",21.66,,,1,,933141,1,,551111,20200
 TCF FINANCIAL CORPORATION,2389941,"WAYZATA, MN",21.45,,,1,,814184,1,,551111,20190731.0,Entity ended 20190731: keep for years it filed (survivorship rule),PROPOSED,medium,"Original TCF; CIK 19612 is Chemical Financial, renamed TCF after the 2019 merger",1,2016-02-29
 UMB FINANCIAL CORPORATION,1049828,"KANSAS CITY, MO",20.68,,,1,,101382,1,,551111,,,PROPOSED,high,,1,2016-02-25
 "PRIVATEBANCORP, INC.",1839319,"CHICAGO, IL",20.05,,,1,,889936,1,,551111,20170622.0,Entity ended 20170622: keep for years it filed (survivorship rule),PROPOSED,high,,1,2016-02-26
-"MB FINANCIAL, INC.",1090987,"CHICAGO, IL",19.3,,,1,,908143,1,,551111,,,PROPOSED,low,Only candidate; verify it filed a 2016 10-K,0,
+"MB FINANCIAL, INC.",1090987,"CHICAGO, IL",19.3,,,1,,1139812,1,,551111,,,PROPOSED,high,MB FINANCIAL INC /MD; 10-Ks FY2014-FY2018 on EDGAR (replaces wrong pick 908143),1,"2016 (FY2015 10-K, verified on EDGAR)"
 STIFEL FINANCIAL CORP.,3063622,"SAINT LOUIS, MO",19.13,,STIFEL,0,Not banking-led: broker-dealer,,1,,551111,,,PROPOSED,,,,
 "FIRST NATIONAL OF NEBRASKA, INC.",1020902,"OMAHA, NE",19.05,,,1,,36725,1,,551111,,,PROPOSED,low,May have deregistered; check step will tell,0,
 BANK OF THE OZARKS INC,1097089,"LITTLE ROCK, AR",18.89,,,1,,1038205,1,,551111,20170626.0,"Entity ended 20170626: keep for years it filed (survivorship rule); holding company may have merged into its bank, so later filings may be with a bank regulator, not EDGAR - check",PROPOSED,medium,"2016 holding company; merged into the bank in 2017, later filings may be with FDIC not EDGAR",1,2016-02-19

@@ -16,3 +16,8 @@ docs/reference/
 # FFIEC bulk files are large and re-downloadable (NIC Financial Data Download)
 data/raw/ffiec/*
 !data/raw/ffiec/.gitkeep
+
+# Extracted text is rebuildable with extract_sections.py; keep only the index
+data/interim/sections/*
+!data/interim/sections/_index.csv
+!data/interim/sections/.gitkeep

@@ -117,30 +117,47 @@ def all_filings(cik):
                 "filing_date": b["filingDate"][i],
                 "accession": b["accessionNumber"][i],
                 "primary_doc": b["primaryDocument"][i],
+                "report_date": (b.get("reportDate") or [""] * len(b["form"]))[i] or "",
             })
     return filings
 
 
 def pick(filings, form, year):
-    """First original filing of this form type in the calendar year, or None."""
-    hits = [f for f in filings if f["form"] == form and f["filing_date"].startswith(str(year))]
-    return min(hits, key=lambda f: f["filing_date"]) if hits else None
+    """Match by FISCAL year, so September year-end banks line up with calendar ones.
+
+    Observation year Y uses the 10-K for fiscal year Y-1 (e.g. 2016 -> FY2015),
+    and the first annual proxy (DEF 14A) filed within a year after that 10-K.
+    Returns None if the bank filed no such 10-K (it did not exist or was not on EDGAR).
+    """
+    tenks = [f for f in filings if f["form"] == "10-K" and f["report_date"][:4] == str(year - 1)]
+    if not tenks:  # report date missing on some old filings: fall back to filing year
+        tenks = [f for f in filings if f["form"] == "10-K" and not f["report_date"]
+                 and f["filing_date"].startswith(str(year))]
+    tenk = min(tenks, key=lambda f: f["filing_date"]) if tenks else None
+    if form == "10-K" or tenk is None:
+        return tenk
+    start = tenk["filing_date"]
+    end = f"{int(start[:4]) + 1}{start[4:]}"
+    proxies = [f for f in filings if f["form"] == form and start <= f["filing_date"] < end]
+    return min(proxies, key=lambda f: f["filing_date"]) if proxies else None
 
 
 def pull(banks_csv):
     OUT_DIR.mkdir(exist_ok=True)
     rows = list(csv.DictReader(open(banks_csv, newline="", encoding="utf-8")))
-    manifest_path = MANIFEST_CSV
-    new = not manifest_path.exists()
-    with open(manifest_path, "a", newline="", encoding="utf-8") as mf:
+    # Only the study population: included after review and, when the check has run, SEC-listed.
+    rows = [r for r in rows
+            if r.get("include", "1").strip() in ("1", "")
+            and r.get("listed_2016", "1").strip() in ("1", "")
+            and r.get("cik", "").strip()]
+    print(f"Pulling filings for {len(rows)} banks x {len(YEARS)} years x {len(FORMS)} forms. "
+          "Files already downloaded are skipped, so re-running is safe.")
+    # Manifest is rebuilt on every run so re-runs never duplicate rows.
+    with open(MANIFEST_CSV, "w", newline="", encoding="utf-8") as mf:
         w = csv.writer(mf)
-        if new:
-            w.writerow(["bank_name", "rssd_id", "cik", "year", "form", "filing_date",
-                        "accession", "url", "local_path", "sha256", "status"])
-        for row in rows:
-            if not row.get("cik", "").strip():
-                print(f"Skipping {row['bank_name']}: no CIK")
-                continue
+        w.writerow(["bank_name", "rssd_id", "cik", "year", "form", "filing_date",
+                    "accession", "url", "local_path", "sha256", "status"])
+        for i, row in enumerate(rows, 1):
             cik = int(row["cik"])
             filings = all_filings(cik)
             for year in YEARS:
@@ -159,7 +176,7 @@ def pull(banks_csv):
                     sha = hashlib.sha256(dest.read_bytes()).hexdigest()
                     w.writerow(base + [f["filing_date"], f["accession"], url,
                                        str(dest), sha, "OK"])
-            print(f"Done: {row['bank_name']}")
+            print(f"[{i}/{len(rows)}] {row['bank_name']}")
     print("Finished. Check NOT_FOUND rows in manifest.csv by hand.")
 
 

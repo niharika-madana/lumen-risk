@@ -1,7 +1,7 @@
 # Weekly updates
 
-Team: Niharika Madana and Maxwell Greenspoon, working jointly
-Submission: Fri 27 Nov 2026 · Plan: project roadmap doc · Design: Proposal v3
+Team: Niharika Madana and Maxwell Greenspoon
+Submission and presentation: Tue 8 Dec 2026 · Design: Proposal v3
 
 Status key: [ ] to do · [~] in progress (add your initials) · [x] done · [-] dropped (say why)
 
@@ -53,5 +53,39 @@ Status key: [ ] to do · [~] in progress (add your initials) · [x] done · [-] 
 Pilot on 3 banks (timed), `extract_sections.py`, `auto_code.py`, Revelio pull, full filing download. Gate Fri 13 Nov: core size, automation and Revelio go/no-go, pilot results to the advisor.
 
 ---
+
+---
+
+## Week 2 · 23 – 29 Nov · Data complete and frozen
+
+**Goal:** every variable collected and verified; dataset frozen by Sunday.
+
+**Status at start of week (22 Nov):** 264 filings downloaded and extracted; automated coding for 134 bank-years (`data/coded/auto_coding.csv`); 804 machine-suggested hand-coding values with evidence (`data/coded/hand_coding_prefill.xlsx`). Finding: compliance-to-CRO reporting line disclosed in only 3 of 134 bank-years.
+
+| # | Task | Status | Notes |
+| --- | --- | --- | --- |
+| 1 | Commit and push 22 Nov work | [ ] | |
+| 2 | Amendments 01 and 02 signed off; discuss amendment 03 with advisor | [~] | 01, 02 done; 03 on Fri 27 |
+| 3 | Check WRDS access and Revelio subscription | [ ] | Mon 23 |
+| 4 | Verify hand-coding suggestions with evidence (349 rows) | [ ] | Tue 24 - Wed 25 |
+| 5 | Absence check: 20 sampled rows without evidence | [ ] | Wed 25 |
+| 6 | Enforcement actions, 53 banks (`data/raw/enforcement/actions.csv`) | [ ] | Mon 23 - Thu 26 |
+| 7 | Revelio role mapping, pull, CONTROL_SHARE | [ ] | Unblocked: amendment 01 signed off |
+| 8 | Validate automated coding: check evidence for 27 random bank-years | [ ] | Fri 27 |
+| 9 | Second coder codes the same 27 bank-years blind | [ ] | Ask Maxwell first; by Wed 25 or ask advisor/classmate |
+| 10 | Reliability, build panel, freeze dataset | [ ] | Sun 29 |
+
+## Week 3 · 30 Nov – 6 Dec · Results, tool, paper, presentation
+
+| # | Task | Status | Notes |
+| --- | --- | --- | --- |
+| 1 | Run the registered tests; review results | [ ] | Mon 30 - Tue 1 |
+| 2 | Scoring tool: indicator rules, 0-3 scores, scoring sheet | [ ] | Wed 2 |
+| 3 | Full paper draft to advisor | [ ] | Fri 4 |
+| 4 | Presentation deck | [ ] | Sat 5 - Sun 6 |
+
+## Week 4 · 7 – 8 Dec · Finish
+
+Revisions from advisor feedback; rehearse; submit and present Tue 8 Dec.
 
 <!-- Copy the block above for each new week: Goal, Tasks, Numbers, Decisions, Blockers, Next week. -->
