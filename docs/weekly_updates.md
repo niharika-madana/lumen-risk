@@ -67,13 +67,14 @@ Pilot on 3 banks (timed), `extract_sections.py`, `auto_code.py`, Revelio pull, f
 | 1 | Commit and push 22 Nov work | [ ] | |
 | 2 | Amendments 01 and 02 signed off; discuss amendment 03 with advisor | [~] | 01, 02 done; 03 on Fri 27 |
 | 3 | Check WRDS access and Revelio subscription | [ ] | Mon 23 |
-| 4 | Verify hand-coding suggestions with evidence (349 rows) | [ ] | Tue 24 - Wed 25 |
+| 4 | Verify hand-coding suggestions with evidence (373 rows) and all 134 COMP_OVERSIGHT rows | [ ] | Tue 24 - Wed 25 |
 | 5 | Absence check: 20 sampled rows without evidence | [ ] | Wed 25 |
 | 6 | Enforcement actions, 53 banks (`data/raw/enforcement/actions.csv`) | [ ] | Mon 23 - Thu 26 |
-| 7 | Revelio role mapping, pull, CONTROL_SHARE | [ ] | Unblocked: amendment 01 signed off |
+| 7 | Revelio check | [x] | Sample = Ford, PepsiCo, Apple only; H5 not testable (amendment 03 sec. 5) |
 | 8 | Validate automated coding: check evidence for 27 random bank-years | [ ] | Fri 27 |
 | 9 | Second coder codes the same 27 bank-years blind | [ ] | Ask Maxwell first; by Wed 25 or ask advisor/classmate |
-| 10 | Reliability, build panel, freeze dataset | [ ] | Sun 29 |
+| 10 | Collect CHARTER (lead bank primary regulator) for 53 banks | [ ] | Needed for regulatory baseline (amendment 02a) |
+| 11 | Reliability, build panel, freeze dataset | [ ] | Sun 29 |
 
 ## Week 3 · 30 Nov – 6 Dec · Results, tool, paper, presentation
 

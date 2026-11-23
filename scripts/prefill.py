@@ -17,6 +17,9 @@ Variables (codebook v0.1 + amendment 03 draft):
     RC_EXPERT         0/1   risk committee has a named risk-management expert
     COMP_OVERSIGHT    RISK / AUDIT / COMPLIANCE / OTHER / NA
                       board committee that oversees compliance (amendment 03 draft)
+    ADV_*             0/1   advanced risk methods named in the 10-K or proxy (amendment 02a):
+                      ADV_MONTE_CARLO, ADV_ML_AI, ADV_ECON_CAPITAL, ADV_EXPECTED_SHORTFALL, ADV_NLP
+                      Reverse stress testing is FLAI item F6, so it is not repeated here.
 
 Suggested values are machine-made and must be verified. The paper discloses
 that hand-coded variables were machine-suggested and human-verified.
@@ -113,6 +116,24 @@ def code(cik, year):
         rows.append(("COMP_OVERSIGHT", v, ev))
     else:
         rows.append(("COMP_OVERSIGHT", "NA", []))
+
+    # Advanced risk methods (amendment 02a). Each needs a risk-modelling context, not a
+    # mention of AI as a business or cyber risk.
+    RISKCTX = r"risk|credit|loss|capital|model|fraud|stress|portfolio|default"
+    adv = {
+        "ADV_MONTE_CARLO": [r"monte carlo|stochastic simulation|stochastic model"],
+        "ADV_ML_AI": [r"machine[- ]learning|artificial intelligence|\bAI[- ](based|driven|enabled)|neural network|gradient boost|random forest",
+                      r"model|credit|fraud|risk (assessment|management|identification|monitoring)"],
+        "ADV_ECON_CAPITAL": [r"economic capital"],
+        "ADV_EXPECTED_SHORTFALL": [r"expected shortfall|conditional value[- ]at[- ]risk|\bCVaR\b"],
+        "ADV_NLP": [r"natural language processing|\bNLP\b|text analytics"],
+    }
+    for var, pats in adv.items():
+        if have10 or havepx:
+            ev = find(s10 + spx, *pats, RISKCTX)
+            rows.append((var, 1 if ev else 0, ev))
+        else:
+            rows.append((var, "NA", []))
     return rows
 
 
@@ -133,7 +154,7 @@ def main():
                 ev = (ev + ["", "", ""])[:3]
                 w.writerow([r["rssd_id"], r["bank_name"], cik, year, var, v, *ev, "", ""])
                 n += 1
-    print(f"Wrote {OUT}: {n} rows ({len(bank_years)} bank-years x 6 variables).")
+    print(f"Wrote {OUT}: {n} rows ({len(bank_years)} bank-years x {n // max(len(bank_years), 1)} variables).")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+practice,years,size_band,charter_condition,status,source,source_url,confidence
+F1_OWN_SCENARIOS,2016,<50bn,any,VOLUNTARY,"DFAST guidance for $10-50bn firms: supervisory scenarios required; additional variables optional",https://www.govinfo.gov/content/pkg/FR-2014-03-13/html/2014-05518.htm,certain
+F1_OWN_SCENARIOS,2016,>=50bn,any,REQUIRED_RULE,"Capital plan rule (12 CFR 225.8): BHC-designed stress scenario in CCAR",https://www.law.cornell.edu/cfr/text/12/225.8,likely
+F1_OWN_SCENARIOS,2021;2026,<100bn,any,VOLUNTARY,"EGRRCPA s.401 and 2019 Regulation YY amendments removed company-run stress tests below $100bn",https://regulations.justia.com/regulations/fedreg/2019/02/14/2019-00484.html,likely
+F1_OWN_SCENARIOS,2021;2026,>=100bn,any,REQUIRED_RULE,"Capital plan rule applies at $100bn and above",https://www.law.cornell.edu/cfr/text/12/225.8,likely
+F2_EMERGING,2016;2021;2026,<50bn,any,VOLUNTARY,"No emerging-risk requirement below $50bn",,likely
+F2_EMERGING,2016;2021;2026,>=50bn,any,REQUIRED_RULE,"Regulation YY 252.22 / 252.33: risk-management framework must identify and report risks 'including regarding emerging risks'",https://www.law.cornell.edu/cfr/text/12/252.22,certain
+F3_EARLY_WARNING,2016;2021;2026,all,any,SUPERVISORY_EXPECTATION,"2010 Interagency Policy Statement on Funding and Liquidity Risk Management: all institutions should monitor early-warning indicators in the contingency funding plan",https://www.federalreserve.gov/frrs/guidance/interagency-policy-statement-on-funding-and-liquidity-risk-management.htm,certain
+F4_SCEN_STRATEGY,2016,<50bn,any,SUPERVISORY_EXPECTATION,"DFAST guidance: company expected to consider stress test results together with other capital assessment activities",https://www.govinfo.gov/content/pkg/FR-2014-03-13/html/2014-05518.htm,certain
+F4_SCEN_STRATEGY,2016,>=50bn,any,REQUIRED_RULE,"Capital plan rule: stress scenarios feed the capital plan",https://www.law.cornell.edu/cfr/text/12/225.8,likely
+F4_SCEN_STRATEGY,2021;2026,<100bn,any,VOLUNTARY,"No stress testing or capital plan requirement below $100bn after tailoring",https://regulations.justia.com/regulations/fedreg/2019/02/14/2019-00484.html,likely
+F4_SCEN_STRATEGY,2021;2026,>=100bn,any,REQUIRED_RULE,"Capital plan rule applies at $100bn and above",https://www.law.cornell.edu/cfr/text/12/225.8,likely
+F5_APPETITE_FWD,2016;2021;2026,>=50bn,OCC,REQUIRED_GUIDELINES,"OCC Heightened Standards (12 CFR 30 App. D): written risk appetite statement; appetite feeds capital stress testing and planning. Threshold-raise proposal (Dec 2025) not final as of last check",https://www.govinfo.gov/content/pkg/CFR-2023-title12-vol1/pdf/CFR-2023-title12-vol1-part30-appD.pdf,certain
+F5_APPETITE_FWD,2016;2021;2026,all,not OCC or <50bn,VOLUNTARY,"No risk appetite requirement outside the Heightened Standards",,likely
+F6_REVERSE_STRESS,2016;2021;2026,all,any,VOLUNTARY,"No reverse stress testing requirement for US banks of this size",,likely
+F7_EX_ANTE,2016;2021;2026,all,OCC,SUPERVISORY_EXPECTATION,"OCC Bulletin 2004-20, replaced by OCC Bulletin 2017-43: risk management of new, modified or expanded products",https://occ.gov/news-issuances/bulletins/2017/bulletin-2017-43.html,likely
+F7_EX_ANTE,2016;2021;2026,all,not OCC,VOLUNTARY,"No equivalent explicit Fed/FDIC new-product guidance identified - to verify",,guessing
+ADV_*,2016;2021;2026,all,any,VOLUNTARY,"Monte Carlo, machine learning/AI, economic capital, expected shortfall, NLP are not required for banks of this size",,likely

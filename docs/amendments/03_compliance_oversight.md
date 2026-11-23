@@ -32,3 +32,12 @@ Suggested-then-verified coding finds a value in about 98 of 134 bank-years (to b
 ## 4. Timing
 
 Decided before any hypothesis test was run and before the dataset was frozen. Descriptive coverage counts were viewed to establish that COMP_TO_CRO is not disclosed.
+
+## 5. Hypothesis 5 not testable (data unavailable)
+
+Hypothesis 5 (share of risk-function headcount in control and compliance roles, from Revelio Labs) cannot be run. Fordham's WRDS subscription includes only the Revelio sample, which covers three companies (Ford, PepsiCo, Apple) and no banks; Workforce Dynamics and the individual-level tables are not subscribed. No Revelio headcount data was viewed.
+
+**Change:**
+- Hypothesis 5 is reported as not testable with available data. It is not replaced, so no new test is introduced after registration.
+- The Holm-Bonferroni family covers the remaining primary tests (Hypotheses 1-4).
+- Dimension 4 (resource allocation) of the tool becomes inside-out only: it is scored from the client's own headcount by function, requested in the client data request.
