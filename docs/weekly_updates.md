@@ -89,4 +89,26 @@ Pilot on 3 banks (timed), `extract_sections.py`, `auto_code.py`, Revelio pull, f
 
 Revisions from advisor feedback; rehearse; submit and present Tue 8 Dec.
 
+---
+
+## Week 3 (revised) · 30 Nov - 8 Dec · Verify, freeze, results, paper, presentation
+
+**Status 30 Nov:** amendments 02a and 03 signed off; Maxwell is second coder. Verification and enforcement not started; freeze moved from 29 Nov to 2 Dec.
+
+| # | Task | Who | Due | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Send second-coder sheet | Niharika | Mon 30 | [ ] |
+| 2 | Automation check (blind, 135 rows) | Niharika | Mon 30 | [ ] |
+| 3 | Download FFIEC 2015/2020 Y-9C, NIC attributes and relationships | Niharika | Mon 30 | [ ] |
+| 4 | Verify COMP_OVERSIGHT (134 rows) | Niharika | Mon 30 | [ ] |
+| 5 | Verify 373 evidence rows + 20-row absence sample | Niharika | Tue 1 | [ ] |
+| 6 | Enforcement actions, 53 banks | Niharika | Wed 2 | [ ] |
+| 7 | Second coding (270 rows) | Maxwell | Wed 2 noon | [ ] |
+| 8 | Reliability, build panel, freeze | Niharika + Claude | Wed 2 | [ ] |
+| 9 | Run tests; results tables and charts; scoring tool | Claude, reviewed by Niharika | Thu 3 | [ ] |
+| 10 | Full draft to advisor | Niharika | Fri 4 | [ ] |
+| 11 | Presentation deck, appendices | Niharika + Claude | Sat 5 | [ ] |
+| 12 | Revisions, rehearsal | Niharika (+ Maxwell) | Sun 6 - Mon 7 | [ ] |
+| 13 | Submit and present | Niharika (+ Maxwell) | Tue 8 | [ ] |
+
 <!-- Copy the block above for each new week: Goal, Tasks, Numbers, Decisions, Blockers, Next week. -->
