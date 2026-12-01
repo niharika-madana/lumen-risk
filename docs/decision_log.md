@@ -30,3 +30,17 @@ One line per decision that changes the design, data or coding rules. Date it, sa
 ## 2026-11-30 — Analysis code ready (before freeze)
 - `scripts/build_panel.py`: FLAI_BEYOND is now left blank when a practice is present but its regulatory baseline is unknown (missing assets or charter). Before this fix, unknown baselines were counted as 0.
 - `scripts/hypothesis_tests.py`: runs H1–H4 as registered, with Holm correction, effect sizes, 95% CIs, clustered regression robustness checks and descriptives for the beyond-regulation measures. It refuses to run on anything except a `panel_frozen_*.csv` file. It was checked only on synthetic data; no real results were viewed.
+
+## 2026-12-01 — Asset sizes
+- Added FR Y-9C files for 31 Dec 2015 and 31 Dec 2020. Assets are now available for 131 of 134 bank-years from Y-9C.
+- Three bank-years have no Y-9C: Zions 2021 and 2026 (holding company merged into its bank in 2018) and NYCB/Flagstar 2026. Their total assets come from the 10-K balance sheet; see `data/interim/assets_override.csv` (sources listed per row). This is a data-source substitution, not a design change.
+
+## 2026-12-01 — Bank charter (needed for the F5 and F7 baseline)
+- `scripts/charter.py` reads the primary federal regulator of each holding company's subsidiary bank from the NIC Attributes and Relationships files, as of 31 Dec of the year before each observation year.
+- NIC data gaps:
+  - The NIC Active file keeps only each entity's current record. For 53 bank-years no record covered the reference date, so the nearest later record was used (flagged in `note`).
+  - Some subsidiary banks are missing from both NIC files (for example Synovus Bank).
+- 22 panel bank-years (missing or MIXED in NIC) were resolved by hand from each bank's 10-K; see `data/interim/charter_override.csv`, which gives a source and confidence for each row.
+- Only OCC versus non-OCC affects the baseline, so the cases where FED versus FDIC is unconfirmed (state-chartered banks) do not change any result.
+- Limitation: a charter conversion between the reference date and the date of the later NIC record would be missed. Disclosed in the paper.
+- Result: charter and FLAI_BEYOND now cover all 134 bank-years.

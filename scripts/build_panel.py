@@ -141,6 +141,11 @@ def main():
     # assets and size band
     assets = load_assets(sorted({int(y) for y in panel["year"]}))
     panel = panel.merge(assets, on=["rssd_id", "year"], how="left")
+    ov_path = INTERIM / "assets_override.csv"  # 10-K figures where no FR Y-9C exists
+    if ov_path.exists():
+        ov = pd.read_csv(ov_path, dtype={"rssd_id": str, "year": str}).set_index(["rssd_id", "year"])["ASSETS_BN"]
+        key = list(zip(panel["rssd_id"], panel["year"]))
+        panel["ASSETS_BN"] = panel["ASSETS_BN"].fillna(pd.Series([ov.get(k) for k in key], index=panel.index, dtype=float))
     panel["LOG_ASSETS"] = np.log(panel["ASSETS_BN"])
     panel["SIZE_BAND"] = pd.cut(panel["ASSETS_BN"], [0, 50, 100, np.inf], right=False,
                                 labels=["<50bn", "50-100bn", ">=100bn"]).astype(str)
