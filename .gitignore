@@ -21,3 +21,13 @@ data/raw/ffiec/*
 data/interim/sections/*
 !data/interim/sections/_index.csv
 !data/interim/sections/.gitkeep
+.vs/ProjectSettings.json
+.vs/slnx.sqlite
+.vs/VSWorkspaceState.json
+.vs/lumen-risk/FileContentIndex/18dc3048-673c-48d2-8137-cd0992b8a965.vsidx
+.vs/lumen-risk/FileContentIndex/90760469-58a1-452c-a9b7-537ed5df160b.vsidx
+.vs/lumen-risk/FileContentIndex/a412641d-73cf-4f16-80cf-cc99b98b3631.vsidx
+.vs/lumen-risk/FileContentIndex/c843e2a1-af12-470e-87d8-e23340a3b6ba.vsidx
+.vs/lumen-risk/FileContentIndex/d67df9bc-20cf-4eec-96c7-7de0b54ed558.vsidx
+.vs/lumen-risk/v18/.wsuo
+.vs/lumen-risk/v18/DocumentLayout.json
