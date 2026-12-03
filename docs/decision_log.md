@@ -44,3 +44,13 @@ One line per decision that changes the design, data or coding rules. Date it, sa
 - Only OCC versus non-OCC affects the baseline, so the cases where FED versus FDIC is unconfirmed (state-chartered banks) do not change any result.
 - Limitation: a charter conversion between the reference date and the date of the later NIC record would be missed. Disclosed in the paper.
 - Result: charter and FLAI_BEYOND now cover all 134 bank-years.
+
+## 2026-12-03 — Timeline, reliability, Firth, enforcement rules
+- Verification and enforcement were not finished by 2 Dec, so the freeze moves to Fri 4 Dec and the draft to the advisor to Sat 5 Dec. Submission stays Tue 8 Dec.
+- Maxwell's second-coder sheet is in: 237 of 270 rows coded, 28 blanks noted "No mention" (treated as NA under the codebook rule), 5 blanks without a note (asked).
+- `scripts/reliability.py` now reads the Excel sheets:
+  - Human vs human: Maxwell against Niharika, using verified values for judgement variables and the blind automation-check values for rule-coded variables. Cohen's kappa, plus a linear-weighted kappa for OWN_STRESS, which is ordinal.
+  - Automation: Niharika's blind values against the rules, as raw agreement.
+- Known limitation, disclosed in the paper: the second-coder sheet shows evidence only where the rules found some, so presence or absence of evidence hints at the machine value. Agreement on rule-coded items is likely inflated. The absence sample is the partial check.
+- Firth logistic regression (registered robustness for H3) is implemented directly in `hypothesis_tests.py`. It uses penalised likelihood-ratio p-values, and its SEs are not clustered. The firthlogist package failed to install. It was checked against statsmodels logit on a large sample and against the textbook estimate under perfect separation.
+- Enforcement coding rules: orders against individual officers are excluded (they are not actions against the institution); mixed BSA-plus-consumer orders count as risk_related = 1. Search list: `data/raw/enforcement/search_list.csv`, with "none" recorded where nothing is found.

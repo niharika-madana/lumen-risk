@@ -100,6 +100,51 @@ def h4(p, var="FLAI", name="H4"):
                 effect=f"rank-biserial {rb(a, b):.2f}; mean {a.mean():.2f} vs {b.mean():.2f}", ci95=f"[{lo:.2f}, {hi:.2f}]", note="")
 
 
+def firth_logit(y, X, max_iter=100, tol=1e-8):
+    """Firth (1993) penalised-likelihood logistic regression. Returns (beta, se, penalised loglik).
+    Handles separation and rare events, which plain logit does not."""
+    y, X = np.asarray(y, float), np.asarray(X, float)
+    b = np.zeros(X.shape[1])
+
+    def pll(beta):
+        p = 1 / (1 + np.exp(-X @ beta))
+        info = X.T @ (X * (p * (1 - p))[:, None])
+        sign, logdet = np.linalg.slogdet(info)
+        return np.sum(y * np.log(p + 1e-300) + (1 - y) * np.log(1 - p + 1e-300)) + 0.5 * logdet
+
+    for _ in range(max_iter):
+        p = 1 / (1 + np.exp(-X @ b))
+        w = p * (1 - p)
+        info = X.T @ (X * w[:, None])
+        inv = np.linalg.inv(info)
+        h = np.einsum("ij,jk,ik->i", X * np.sqrt(w)[:, None], inv, X * np.sqrt(w)[:, None])
+        step = inv @ (X.T @ (y - p + h * (0.5 - p)))
+        old, t = pll(b), 1.0
+        while pll(b + t * step) < old - 1e-12 and t > 1e-4:
+            t /= 2
+        b = b + t * step
+        if np.max(np.abs(t * step)) < tol:
+            break
+    p = 1 / (1 + np.exp(-X @ b))
+    inv = np.linalg.inv(X.T @ (X * (p * (1 - p))[:, None]))
+    return b, np.sqrt(np.diag(inv)), pll(b)
+
+
+def firth_test(name, d, y, xs, term):
+    """Firth logit with penalised likelihood-ratio p-value for `term` (two-sided). No clustering."""
+    d = d[[y] + xs].dropna()
+    if len(d) < 10 or d[y].nunique() < 2:
+        return dict(model=name, term=term, coef=np.nan, se=np.nan, p_two_sided=np.nan, n=len(d), note="not computable")
+    X = np.column_stack([np.ones(len(d))] + [d[c].values for c in xs])
+    b, se, ll = firth_logit(d[y].values, X)
+    keep = [i for i, c in enumerate(["const"] + xs) if c != term]
+    _, _, ll0 = firth_logit(d[y].values, X[:, keep])
+    pv = stats.chi2.sf(2 * (ll - ll0), 1)
+    i = 1 + xs.index(term)
+    return dict(model=name, term=term, coef=b[i], se=se[i], p_two_sided=pv, n=len(d),
+                note="Firth penalised LR test; SEs not clustered")
+
+
 def robust(p):
     rows = []
     def fit(name, formula, data, term, kind="ols"):
@@ -116,6 +161,8 @@ def robust(p):
     w = q[q.year.isin(["2016", "2021"])]
     fit("H3a logit: ENF_RISK_ANY ~ COMP_UNDER_RISK + log assets", "ENF_RISK_ANY ~ COMP_UNDER_RISK + LOG_ASSETS", w[["ENF_RISK_ANY", "COMP_UNDER_RISK", "LOG_ASSETS", "rssd_id"]], "COMP_UNDER_RISK", "logit")
     fit("H3b logit: ENF_RISK_ANY ~ CRO_TO_BOARD + log assets", "ENF_RISK_ANY ~ CRO_TO_BOARD + LOG_ASSETS", w[["ENF_RISK_ANY", "CRO_TO_BOARD", "LOG_ASSETS", "rssd_id"]], "CRO_TO_BOARD", "logit")
+    rows.append(firth_test("H3a Firth logit: ENF_RISK_ANY ~ COMP_UNDER_RISK + log assets (registered robustness)", w, "ENF_RISK_ANY", ["COMP_UNDER_RISK", "LOG_ASSETS"], "COMP_UNDER_RISK"))
+    rows.append(firth_test("H3b Firth logit: ENF_RISK_ANY ~ CRO_TO_BOARD + log assets (registered robustness)", w, "ENF_RISK_ANY", ["CRO_TO_BOARD", "LOG_ASSETS"], "CRO_TO_BOARD"))
     fit("H4 OLS: FLAI ~ COMP_UNDER_RISK + log assets + year", "FLAI ~ COMP_UNDER_RISK + LOG_ASSETS + C(year)", q[["FLAI", "COMP_UNDER_RISK", "LOG_ASSETS", "year", "rssd_id"]], "COMP_UNDER_RISK")
     fit("H4 exploratory OLS: FLAI_BEYOND ~ COMP_UNDER_RISK + log assets + year", "FLAI_BEYOND ~ COMP_UNDER_RISK + LOG_ASSETS + C(year)", q[["FLAI_BEYOND", "COMP_UNDER_RISK", "LOG_ASSETS", "year", "rssd_id"]], "COMP_UNDER_RISK")
     return pd.DataFrame(rows)
