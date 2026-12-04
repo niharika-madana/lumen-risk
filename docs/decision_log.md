@@ -54,3 +54,30 @@ One line per decision that changes the design, data or coding rules. Date it, sa
 - Known limitation, disclosed in the paper: the second-coder sheet shows evidence only where the rules found some, so presence or absence of evidence hints at the machine value. Agreement on rule-coded items is likely inflated. The absence sample is the partial check.
 - Firth logistic regression (registered robustness for H3) is implemented directly in `hypothesis_tests.py`. It uses penalised likelihood-ratio p-values, and its SEs are not clustered. The firthlogist package failed to install. It was checked against statsmodels logit on a large sample and against the textbook estimate under perfect separation.
 - Enforcement coding rules: orders against individual officers are excluded (they are not actions against the institution); mixed BSA-plus-consumer orders count as risk_related = 1. Search list: `data/raw/enforcement/search_list.csv`, with "none" recorded where nothing is found.
+
+## 2026-12-03 — Enforcement coding rule: servicing and foreclosure orders
+- Fed CMP against CIT Group (2018-01-12, $5.2m) closed out the 2011 mortgage servicing and foreclosure orders. Coded risk_related = 1 because the underlying orders cited deficient governance and risk-management oversight of servicing, not only consumer harm.
+- Rule applied to all agencies: an order on mortgage servicing or foreclosure processing that cites (or closes out an order citing) governance, risk-management or internal-control deficiencies = risk_related 1. One limited to consumer-law violations (e.g. flood insurance, RESPA, SCRA) = consumer_only 1.
+- The six Fed rows were machine-suggested from the Fed press releases and verified by Niharika; disclosed like the other coded variables.
+
+## 2026-12-03 — Enforcement data: Fed and OCC rounds
+- Fed: the full public list ("Download All (CSV)", saved as `data/raw/enforcement/enforcementactions.csv`) was filtered to institution actions dated 2016-2025 and matched by name to the 53 holding companies and their subsidiary banks. Exact name matches were then checked by hand, and a second pass on distinctive words found no further matches. Result: 6 actions.
+- OCC: EASearch was queried by script, through the browser on Niharika's computer, for each OCC-charter bank's name. Wintrust's local bank names and "OneWest" for CIT were also searched. No query returned 100 or more rows, so nothing was truncated. Institution actions dated 2016-2025 were kept and matched by hand. Result: 9 orders across 5 matters.
+- Exclusions:
+  - Flagstar Bank, FSB actions in 2016 and 2021 predate NYCB's acquisition (Dec 2022), so they are not NYCB's.
+  - Banks with similar names but different identities (West Valley National Bank, EH National Bank, Minnstar Bank) are excluded.
+- Coding rules:
+  - Orders that cite a consumer-law violation (UDAP under FTC Act s5, Flood Act) are consumer_only = 1, even when they mention vendor management or require board oversight of remediation. Examples: TCF 2018 overdraft, UMB 2017 identity-protection billing.
+  - Orders citing unsafe or unsound practices in governance, risk management or internal controls are risk_related = 1. Example: Comerica Bank & Trust formal agreement, 2024.
+  - A C&D, CMP and restitution order from the same matter are recorded as separate rows. ENF_RISK counts orders; the primary H3 outcome, ENF_RISK_ANY, is unaffected.
+- Open: TCF 2016 CMP ($56,500) reason not verified, coded as consumer (likely flood insurance), and flagged CHECK.
+- All rows were machine-suggested from the orders and press releases and verified by Niharika.
+
+## 2026-12-03 — Enforcement data: FDIC round (enforcement coding complete)
+- FDIC: full ED&O export ("Download All", saved as `data/raw/enforcement/EDOOrders.csv`), filtered to orders issued 2016-2025 and matched by bank-name terms for the 14 FDIC-charter banks (including former names such as Bank of the Ozarks, BBCN, Whitney and Umpqua). Orders against individuals were excluded.
+- Kept:
+  - FirstBank Puerto Rico 2019: flood CMP, consumer.
+  - Umpqua Bank 2021: $1.8m CMP for UDAP in commercial debt collection, coded consumer_only under the FTC Act s5 rule even though the customers were commercial.
+  - A 2020 termination of an old Gwinnett Community Bank order (acquired by First Citizens), recorded with terminated_prior_action = 1 and not counted.
+- Excluded as different banks: FirstBank (Nashville), The Columbia Bank (MD), Tennessee Commerce Bank and other "Commerce Bank" names.
+- Totals across agencies: 18 rows; risk_related = 1 for 4 (CIT 2018, Wintrust 2019, Popular 2023, Comerica Bank & Trust 2024).
