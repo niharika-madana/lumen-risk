@@ -81,3 +81,21 @@ One line per decision that changes the design, data or coding rules. Date it, sa
   - A 2020 termination of an old Gwinnett Community Bank order (acquired by First Citizens), recorded with terminated_prior_action = 1 and not counted.
 - Excluded as different banks: FirstBank (Nashville), The Columbia Bank (MD), Tennessee Commerce Bank and other "Commerce Bank" names.
 - Totals across agencies: 18 rows; risk_related = 1 for 4 (CIT 2018, Wintrust 2019, Popular 2023, Comerica Bank & Trust 2024).
+
+## 2026-12-03 — Search aid for the automation check
+- To speed up the blind automation check, `data/coded/automation_check_search_hits.xlsx` lists, for each of the 135 rows, up to three sentences from the proxy, MD&A and 10-K risk section that match a broad search term (e.g. "chief risk officer", "early warning|trigger|KRI").
+- The values are still coded by Niharika. The aid shows search hits, not the rule's output or values.
+- Limitation, to disclose: the search terms overlap with the rules, so a practice described in words neither uses would be missed by both. The 20-row absence sample is the partial check.
+
+## 2026-12-04 — Automation check: RISK_COMMITTEE
+- Niharika's blind values were frozen to `data/coded/automation_check_NM_blind_RISK_COMMITTEE.csv` before comparison. Agreement with the rule: 25/27 = 92.6% (target 90%).
+- Reconciliation afterwards:
+  - Huntington 2026 changed 0 -> 1 (committee missed on the first read).
+  - Webster 2026: no 2026 proxy file exists, so NA is correct.
+- Reported agreement uses the blind values. `reliability.py` reads the frozen snapshots.
+- Procedure for each remaining variable: finish it, freeze it, then compare.
+
+## 2026-12-04 — Blind-value snapshot restored; "NA" reading bug fixed
+- The RISK_COMMITTEE blind snapshot written to data/coded on 12-04 had disappeared from the folder (cause unknown). It was rebuilt from the comparison recorded at freeze time: Huntington 2026 = 0, Webster 2026 = 0, all other rows unchanged. The rebuilt file reproduces the recorded result exactly: 25/27 agreement, and the same cross-table.
+- Snapshots now live in `docs/blind_values/`, which is tracked in git and committed after each freeze.
+- Bug fixed: pandas read the text "NA" as an empty cell. In `build_panel.py` this would have replaced verified NA values with machine suggestions; in `reliability.py` it would have dropped NA codes. All coder-file reads now use keep_default_na=False.

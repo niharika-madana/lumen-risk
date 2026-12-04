@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import cohen_kappa_score
 
-from config import CODED, KAPPA_TARGET, OUTPUTS
+from config import CODED, DOCS, KAPPA_TARGET, OUTPUTS
 
 KEYS = ["bank_name", "year", "variable"]
 
@@ -28,7 +28,7 @@ def norm(s):
 
 
 def sheet(path, col, sheet_name):
-    d = pd.read_excel(path, sheet_name=sheet_name, dtype=str)
+    d = pd.read_excel(path, sheet_name=sheet_name, dtype=str, keep_default_na=False)
     d["year"] = d["year"].astype(str)
     v = norm(d[col])
     nomention = d.get("note", pd.Series("", index=d.index)).fillna("").str.contains(
@@ -43,12 +43,21 @@ def main():
     max_ = sheet(sec, "your_value", "Code")
     rows, dis = [], []
 
-    auto_chk = CODED / "automation_check_sheet.xlsx"
+    auto_chk = CODED / "automation_check_NM.xlsx"  # merged sheet with search hits
+    auto_chk = auto_chk if auto_chk.exists() else CODED / "automation_check_sheet.xlsx"
     nm_rule = sheet(auto_chk, "your_value", "Code")
+    # Blind values: once a variable is finished, its values are frozen to
+    # docs/blind_values/automation_check_NM_blind_<VAR>.csv (tracked in git) before any comparison. Later edits (reconciliation) do not
+    # change the reported agreement.
+    for snap in (DOCS / "blind_values").glob("automation_check_NM_blind_*.csv"):
+        b = pd.read_csv(snap, dtype=str, keep_default_na=False).fillna("")
+        b["year"] = b["year"].astype(str)
+        b["value"] = norm(b["your_value"])
+        nm_rule = pd.concat([nm_rule[nm_rule.variable != b.variable.iloc[0]], b[KEYS + ["value"]]])
     nm_rule = nm_rule[nm_rule.value != ""]
     ver = CODED / "hand_coding_verified.xlsx"
     if ver.exists():
-        v = pd.read_excel(ver, sheet_name="Verify", dtype=str)
+        v = pd.read_excel(ver, sheet_name="Verify", dtype=str, keep_default_na=False)
         v["year"] = v["year"].astype(str)
         v["value"] = norm(v["verified_value"])
         nm_judge = v[v.value != ""][KEYS + ["value"]]

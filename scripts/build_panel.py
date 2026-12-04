@@ -50,7 +50,7 @@ def num(s):
 def load_hand():
     verified = CODED / "hand_coding_verified.xlsx"
     if verified.exists():
-        h = pd.read_excel(verified, sheet_name="Verify", dtype=str).fillna("")
+        h = pd.read_excel(verified, sheet_name="Verify", dtype=str, keep_default_na=False).fillna("")
         missing = (h["verified_value"].str.strip() == "").sum()
         if missing and FREEZE:
             sys.exit(f"Cannot freeze: {missing} rows in hand_coding_verified.xlsx have no verified_value.")
@@ -59,7 +59,7 @@ def load_hand():
     else:
         if FREEZE:
             sys.exit("Cannot freeze: data/coded/hand_coding_verified.xlsx not found.")
-        h = pd.read_csv(CODED / "hand_coding_prefill.csv", dtype=str).fillna("")
+        h = pd.read_csv(CODED / "hand_coding_prefill.csv", dtype=str, keep_default_na=False).fillna("")
         h["value"] = h["suggested"]
         source = "UNVERIFIED SUGGESTIONS - draft only, not for tests"
     wide = h.pivot_table(index=["cik", "year"], columns="variable", values="value", aggfunc="first").reset_index()
