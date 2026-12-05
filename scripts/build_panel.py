@@ -49,6 +49,7 @@ def num(s):
 
 def load_hand():
     verified = CODED / "hand_coding_verified.xlsx"
+    verified = verified if verified.exists() else CODED / "hand_coding_prefill.xlsx"  # coder works in the prefill workbook; untouched suggestions stay in hand_coding_prefill.csv
     if verified.exists():
         h = pd.read_excel(verified, sheet_name="Verify", dtype=str, keep_default_na=False).fillna("")
         missing = (h["verified_value"].str.strip() == "").sum()

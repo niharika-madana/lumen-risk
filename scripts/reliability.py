@@ -56,6 +56,7 @@ def main():
         nm_rule = pd.concat([nm_rule[nm_rule.variable != b.variable.iloc[0]], b[KEYS + ["value"]]])
     nm_rule = nm_rule[nm_rule.value != ""]
     ver = CODED / "hand_coding_verified.xlsx"
+    ver = ver if ver.exists() else CODED / "hand_coding_prefill.xlsx"
     if ver.exists():
         v = pd.read_excel(ver, sheet_name="Verify", dtype=str, keep_default_na=False)
         v["year"] = v["year"].astype(str)

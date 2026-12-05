@@ -1,0 +1,16 @@
+check,variable,n,n_blank,agreement,kappa,weighted_kappa,target,meets_target
+human vs human,COMP_OVERSIGHT,26,1,0.808,0.692,,kappa >= 0.7,False
+human vs human,CRO_TO_BOARD,27,0,0.667,0.302,,kappa >= 0.7,False
+human vs human,F2_EMERGING,27,0,0.889,0.724,,kappa >= 0.7,True
+human vs human,F3_EARLY_WARNING,27,0,0.926,0.63,,kappa >= 0.7,False
+human vs human,F4_SCEN_STRATEGY,27,0,0.815,0.609,,kappa >= 0.7,False
+human vs human,F5_APPETITE_FWD,27,0,1.0,1.0,,kappa >= 0.7,True
+human vs human,F6_REVERSE_STRESS,27,0,1.0,,,kappa >= 0.7,n/a
+human vs human,F7_EX_ANTE,27,0,0.778,0.4,,kappa >= 0.7,False
+human vs human,OWN_STRESS,27,0,0.556,0.34,0.419,kappa >= 0.7,False
+human vs human,RISK_COMMITTEE,23,4,0.87,0.496,,kappa >= 0.7,False
+automation,CRO_TO_BOARD,27,0,0.593,,,agreement >= 0.90,False
+automation,F2_EMERGING,27,0,0.963,,,agreement >= 0.90,True
+automation,F3_EARLY_WARNING,27,0,0.926,,,agreement >= 0.90,True
+automation,F6_REVERSE_STRESS,27,0,1.0,,,agreement >= 0.90,True
+automation,RISK_COMMITTEE,27,0,0.926,,,agreement >= 0.90,True

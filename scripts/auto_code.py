@@ -91,12 +91,22 @@ def code_bank_year(cik, year):
 
     cro_mentioned = bool(re.search(CRO, proxy + risk + execs, re.I))
 
-    # CRO_TO_BOARD: CRO has a stated reporting line to the risk committee or board
-    s = first(s_all, CRO, REPORTS, r"risk committee|board")
-    if s:
-        out["CRO_TO_BOARD"], ev["CRO_TO_BOARD"] = 1, s
+    # CRO_TO_BOARD (codebook v0.3, decision log 2026-12-04): sources = proxy, 10-K risk section, MD&A.
+    #   1  = stated reporting line / direct access / executive session with the board or its risk committee
+    #   0  = CRO reports only to management, or presents/provides reports to the board with no stated line
+    #   NA = no statement about the CRO's line (e.g. CRO only in a biography or title)
+    s_cro = s_all + sentences(mda)
+    BOARD = r"risk (oversight |management )?committee|board"
+    LINE = REPORTS + r"|direct access|unrestricted access|independent access|executive session|dotted[- ]line"
+    s1 = first(s_cro, CRO, LINE, BOARD)
+    s0a = first(s_cro, CRO, r"report(s|ing)? (directly |primarily |solely )?to (the |our )?(chief executive|ceo|president)")
+    s0b = first(s_cro, CRO, r"(present|provide|deliver|submit)s?\b[^.]{0,80}\breports?\b|reports? (regularly|quarterly|periodically) to|regular(ly)? reports?", BOARD)
+    if s1 and not re.search(r"(present|provide|deliver|submit)s?\b[^.]{0,80}\breports?\b|receives? [^.]{0,40}reports?", s1, re.I):
+        out["CRO_TO_BOARD"], ev["CRO_TO_BOARD"] = 1, s1
+    elif s0a or s0b or s1:
+        out["CRO_TO_BOARD"], ev["CRO_TO_BOARD"] = 0, (s0a or s0b or s1)
     else:
-        out["CRO_TO_BOARD"] = 0 if cro_mentioned else "NA"
+        out["CRO_TO_BOARD"] = "NA"
 
     # COMP_TO_CRO: compliance reports to the CRO; 0 if it reports to someone else; NA if not disclosed
     s1 = first(s_all, COMPLIANCE, REPORTS, CRO)

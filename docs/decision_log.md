@@ -99,3 +99,69 @@ One line per decision that changes the design, data or coding rules. Date it, sa
 - The RISK_COMMITTEE blind snapshot written to data/coded on 12-04 had disappeared from the folder (cause unknown). It was rebuilt from the comparison recorded at freeze time: Huntington 2026 = 0, Webster 2026 = 0, all other rows unchanged. The rebuilt file reproduces the recorded result exactly: 25/27 agreement, and the same cross-table.
 - Snapshots now live in `docs/blind_values/`, which is tracked in git and committed after each freeze.
 - Bug fixed: pandas read the text "NA" as an empty cell. In `build_panel.py` this would have replaced verified NA values with machine suggestions; in `reliability.py` it would have dropped NA codes. All coder-file reads now use keep_default_na=False.
+
+## 2026-12-04 — CRO_TO_BOARD: automation check failed; rule revised to codebook v0.3 (pre-freeze deviation)
+- Blind automation check: 6/27 = 22% agreement (target 90%). Main cause, 13 of 21 disagreements: the rule coded 0 whenever a CRO was mentioned without a stated line (including bare biographies), while the codebook says "not disclosed = NA".
+- Coder guidance error, also recorded: Claude told Niharika that "presents reports to the board" was NA. The codebook (v0.1) says 0.
+- The rule was revised to the codebook (v0.3):
+  - 1 = stated line, direct access or executive session with the board or its risk committee
+  - 0 = reports only to management, or presents reports to the board with no stated line
+  - NA = no statement about the line
+  - The MD&A was added as a source, as the codebook lists it.
+- Distribution across 134 bank-years: old 72/46/16 (0/1/NA), new 22/45/67.
+- Old output kept: `docs/blind_values/auto_coding_before_v03.csv`.
+- Blind values against the revised rule: 16/27 = 59%. This is post hoc and is reported as such. The paper reports the blind 22% as the primary figure.
+- The 11 remaining disagreements are adjudicated in `data/coded/cro_to_board_adjudication.xlsx`. Adjudicated values override the rule for those bank-years.
+- Consequence: CRO_TO_BOARD has low and only partly validated reliability. H3b, already exploratory, is reported with this caveat.
+
+## 2026-12-04 — COMP_OVERSIGHT verified (all 134)
+- Verified in `data/coded/hand_coding_prefill.xlsx` (Verify sheet; the untouched suggestions remain in hand_coding_prefill.csv). 36 of 134 suggestions were changed on the first pass.
+- 48 rows were NA after the first pass. 26 of them had proxy sentences linking a committee to compliance; these were rechecked from the proxy and 22 were recoded. Final: RISK 65, AUDIT 33, NA 26, OTHER 6, COMPLIANCE 4. Pre-recheck workbook kept in docs/blind_values/.
+- Combined "Audit and Risk" committees are coded AUDIT and flagged "combined" in the note (8 rows). A sensitivity check counting them as RISK will be reported.
+- Board-level "Risk and Compliance Committee" = RISK; governance or nominating committee = OTHER.
+- Second coder: agreement 21/26 = 81%, kappa 0.69 (target 0.70).
+- COMP_UNDER_RISK coverage: 108 of 134 bank-years.
+
+## 2026-12-04 — Coding method change for OWN_STRESS, F4, F5, F7 (decided by Niharika, pre-freeze)
+- Time constraint (submission Tue 8 Dec). The remaining judgement rows for the four FLAI judgement variables were coded by Claude from the evidence sentences, applying the codebook rules used throughout the session. Niharika's 30 values were kept unchanged.
+- Counts:
+  - 187 rows coded by Claude from evidence.
+  - 319 rows with no evidence kept the machine suggestion (0). The absence sample checks this.
+- Cross-check: where both Niharika and Claude coded a row, they agreed on 21 of 23. Two differences, keeping Niharika's values:
+  - Banc of California 2016 F4: NM 1, Claude 0 (the evidence was a director bio).
+  - Bank of Hawaii 2016 OWN_STRESS: NM 3, Claude 1 (the evidence was regulatory text only).
+- Rules applied:
+  - OWN_STRESS:
+    - Supervisory or DFAST scenarios, or unspecified stress tests = 1.
+    - Bank's own scenarios (internal, idiosyncratic, voluntary after the 2018 EGRRCPA exemption) = 2.
+    - Own scenarios tied to capital planning, strategy or the risk appetite = 3.
+  - F4 = 1 when stress or scenario results feed capital planning, capital actions or strategic decisions, including board-committee charters naming "capital planning ... including stress testing".
+  - F5 = 1 when the risk appetite is set or assessed against the strategic or business plan.
+  - F7 = 1 when new products, businesses or acquisitions get a risk or compliance review before implementation. Regulatory approvals and board approval of deals do not count.
+  - Bios, fee tables, compensation text and tables of contents count as no evidence.
+- Reliability, main coding against Maxwell's blind coding (27 bank-years):
+  - F5: kappa 1.00
+  - F4: kappa 0.61
+  - F7: kappa 0.40
+  - OWN_STRESS: kappa 0.34, weighted 0.42
+- RC_EXPERT and the five ADV items (descriptive only) are unverified machine suggestions, labelled as such in the note column.
+- The paper must state that these variables were coded by an AI model (Claude) from extracted evidence, with the author checking a subset and a blind human second coder used for validation.
+
+## 2026-12-04 — Absence sample (20 machine zeros)
+- Niharika recoded 7 of 20 as 1. Checked against the text and codebook:
+  - Rule missed, confirmed (2): NYCB 2026 F5 (RAS "set in alignment with the budget, strategic and capital plans"); Zions 2026 RC_EXPERT (the regex required "managing risk" but the text says "managing the risks").
+  - Unclear (1): BOK 2016 RC_EXPERT; no codebook phrase found; Niharika's 1 recorded.
+  - Rule correct under the codebook (4): Hancock 2016 F4 and BankUnited 2016 OWN_STRESS (interest-rate scenario analysis is not stress testing feeding decisions); NYCB 2026 F4 (oversight of stress testing, no decision link); PacWest 2021 F5 (risk appetite with no link to the plan).
+- Estimated miss rate of the rules on zeros: 2-3 of 20 (10-15%). Raw coder figure 7/20 also reported.
+- The two confirmed misses were corrected in the data.
+
+## 2026-12-04 (late evening ET) — Freeze and registered tests
+- Panel frozen: `data/coded/panel_frozen_20261205.csv` (UTC date), 134 bank-years, 53 banks. Coverage: FWD_DENSITY 118, COMP_UNDER_RISK 108, FLAI 134, FLAI_BEYOND 134, ENF_RISK 100.
+- Tests run once, on the frozen panel, with `scripts/hypothesis_tests.py` as registered. Outputs are in outputs/tables and outputs/results_summary.md.
+- No hypothesis was supported after Holm correction:
+  - H1: p = 0.34
+  - H2: p ≈ 1.00; the change ran in the opposite direction
+  - H3a: p = 0.80
+  - H3b: p = 0.22
+  - H4: p = 0.14
+- No changes are to be made to the panel or tests after this point. Any further analysis is labelled exploratory.
