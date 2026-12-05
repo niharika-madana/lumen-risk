@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"The Board of Directors also established a Risk Committee and adopted a written Risk Committee Charter.\"}, \"CRO_TO_BOARD\": {\"value\": \"1\", \"quote\": \"Our senior risk officers report directly to the Board of Directors and to the CEO for administrative purposes.\"}, \"COMP_OVERSIGHT\": {\"value\": \"RISK\", \"quote\": \"The primary function of the Risk Committee is to assist the Board in fulfilling its oversight responsibilities with regard to the Company\u2019s risk structure and risk management, and overseeing policies relating to the Company\u2019s risk management and its compliance with regulatory obligations.\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 11429,
+ "time": "2026-12-05 00:10:50"
+}

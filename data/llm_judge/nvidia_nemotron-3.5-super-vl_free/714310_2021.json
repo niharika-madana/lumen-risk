@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"We also have a Risk Committee with a separate independent chairman, which is responsible for overseeing risk management.\"}, \"CRO_TO_BOARD\": {\"value\": \"0\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"RISK\", \"quote\": \"Assisting our Board with oversight of the Company\u2019s enterprise-wide risk management framework, including policies and practices established by management to identify, assess, measure and manage key risks facing the Company across all of the Company\u2019s eight risk categories: strategic, compliance, operational, reputation, legal, credit, market, and liquidity risk;\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"2\", \"quote\": \"Lastly, in 2020 we conducted a climate stress test including the effect on Valley of a category five hurricane impacting on our Florida market.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 39936,
+ "time": "2026-12-05 00:45:15"
+}

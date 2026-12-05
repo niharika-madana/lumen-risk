@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"There are five standing Board committees: Audit & Finance, Enterprise Risk, Executive, Human Resources and Nominating.\"}, \"CRO_TO_BOARD\": {\"value\": \"0\", \"quote\": \"In addition to the reports from the Enterprise Risk Committee, Trustmark\u2019s directors receive and discuss regular reports prepared by Trustmark\u2019s senior management, including the CFO and the Chief Risk Officer.\"}, \"COMP_OVERSIGHT\": {\"value\": \"AUDIT\", \"quote\": \"Oversight and review of the system for monitoring compliance with laws and regulations.\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"1\", \"quote\": \"Monitoring capital stress testing results and comparison to risk appetite and other risk evaluation processes.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 36716,
+ "time": "2026-12-04 22:12:12"
+}

@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"We also have a Risk Committee which is responsible for overseeing risk management.\"}, \"CRO_TO_BOARD\": {\"value\": \"1\", \"quote\": \"In addition, the Committee Chairman and Risk Committee Chairman met with the Chief Audit Executive and Chief Risk Officer of Valley monthly for the purpose of communicating closely with those officers and receiving updates on significant developments.\"}, \"COMP_OVERSIGHT\": {\"value\": \"RISK\", \"quote\": \"We also have a Risk Committee which is responsible for overseeing risk management.\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"1\", \"quote\": \"We submitted our latest Dodd-Frank Act company-run annual stress testing results (utilizing data as of December 31, 2014 and projecting over an eight-quarter horizon as instructed by our primary regulators due to the acquisition of 1st United in the fourth quarter of 2014) to the FRB and the OCC on March 31, 2015.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 49335,
+ "time": "2026-12-05 00:44:17"
+}

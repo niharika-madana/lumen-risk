@@ -1,0 +1,6 @@
+test,n,statistic,p_one_sided,effect,ci95,note,p_holm,reject_H0_at_0.05
+H1,29,"0->1: 9, 1->0: 1",0.0107421875,share 0.38 -> 0.66,,"Cochran's Q p (3 years, n=28): 0.012",0.0537109375,False
+H2,28,W = 60.0,0.9997083060443401,"median decline -0.330 terms per 1,000 words","[-0.723, -0.047]",,1.0,False
+H3a,90,"table [[2, 42], [2, 44]]",0.6747384734598992,odds ratio 1.05,"[0.17, 6.35]",bank-years pooled over two windows; banks can appear twice,1.0,False
+H3b,76,"table [[2, 21], [1, 52]]",0.21593172119487908,odds ratio 4.07,"[0.51, 32.76]",bank-years pooled over two windows; banks can appear twice,0.6477951635846373,False
+H4,31,"U = 80.5 (n1=21, n0=10)",0.14948144372867195,rank-biserial 0.23; mean 2.52 vs 3.00,"[-0.17, 0.59]",,0.5979257749146878,False

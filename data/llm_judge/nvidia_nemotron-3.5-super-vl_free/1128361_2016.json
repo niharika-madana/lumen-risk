@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"0\", \"quote\": \"\"}, \"CRO_TO_BOARD\": {\"value\": \"NA\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"NA\", \"quote\": \"\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 12561,
+ "time": "2026-12-05 00:06:02"
+}

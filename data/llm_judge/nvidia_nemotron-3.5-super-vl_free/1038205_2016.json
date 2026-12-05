@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"The Risk Committee will provide oversight of the Company\u2019s enterprise-wide risk management framework and the Company\u2019s corporate risk structure, including the strategies, policies, processes, procedures and systems established by management to identify, assess, measure, manage and monitor the Company\u2019s significant financial, operational and other risk exposures.\"}, \"CRO_TO_BOARD\": {\"value\": \"NA\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"AUDIT\", \"quote\": \"The Audit Committee also receives and reviews periodic reports and presentations of the loan review and compliance officers and the internal auditors, provides general oversight and direction for their work, and coordinates corrective action as appropriate.\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 60139,
+ "time": "2026-12-04 23:23:48"
+}

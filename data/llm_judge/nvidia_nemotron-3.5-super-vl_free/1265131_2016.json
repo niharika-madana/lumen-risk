@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"The standing committees of the Board of Directors currently consist of the Audit Committee, the Compensation Committee, the Nominating and Corporate Governance Committee, the Risk Committee, the Investment Committee, the Merger and Acquisition Committee, and the Executive Committee.\"}, \"CRO_TO_BOARD\": {\"value\": \"1\", \"quote\": \"The Company conducts continual assessments through the Chief Risk Officer who is overseen by the Risk Committee.\"}, \"COMP_OVERSIGHT\": {\"value\": \"NA\", \"quote\": \"\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"1\", \"quote\": \"Our Board of Directors and the Risk Committee are actively involved in establishing and refining our business strategy, including assessing management\u2019s appetite for risk and determining the appropriate level of overall risk for the Company.\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 36600,
+ "time": "2026-12-04 22:01:06"
+}

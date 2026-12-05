@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"The Enterprise Risk Committee is responsible for ensuring that Trustmark has policies and processes to identify and manage various risks throughout the company.\"}, \"CRO_TO_BOARD\": {\"value\": \"0\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"AUDIT\", \"quote\": \"Oversight and review of the system for monitoring compliance with laws and regulations.\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"3\", \"quote\": \"Reviewing and approving Trustmark\u2019s capital stress testing policy and results of capital stress testing.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"1\", \"quote\": \"Reviewing and approving liquidity risk parameters and guidelines established by management and periodically monitoring the Bank\u2019s liquidity risk profile.\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"1\", \"quote\": \"Reviewing and approving Trustmark\u2019s capital stress testing policy and results of capital stress testing.\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 34066,
+ "time": "2026-12-05 00:34:47"
+}

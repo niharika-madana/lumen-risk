@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"The Risk Committee manages enterprise-wide risk management programs including capital planning, liquidity, interest rate, and operations risk.\"}, \"CRO_TO_BOARD\": {\"value\": \"NA\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"AUDIT\", \"quote\": \"The Audit Committee manages risks associated with accounting and financial reporting, internal controls, and compliance with legal and regulatory requirements.\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"2\", \"quote\": \"We updated our energy portfolio stress test at December 31, 2015 to determine how the energy portfolio will respond in a prolonged low-price environment.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 38587,
+ "time": "2026-12-04 23:28:05"
+}

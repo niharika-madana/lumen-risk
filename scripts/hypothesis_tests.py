@@ -179,8 +179,11 @@ def descriptives(p):
 
 
 def main(path):
-    if "panel_frozen_" not in path and "--allow-draft" not in sys.argv:
-        sys.exit("Tests run only on a frozen panel (panel_frozen_YYYYMMDD.csv). Use --allow-draft to test the code itself.")
+    if "panel_frozen_" not in path and "panel_corrected_" not in path and "--allow-draft" not in sys.argv:
+        sys.exit("Tests run only on a frozen or corrected panel. Use --allow-draft to test the code itself.")
+    global OUTPUTS
+    if "panel_corrected_" in path:
+        OUTPUTS = OUTPUTS / "corrected"  # never overwrite the registered run's outputs
     p = pd.read_csv(path, dtype={"rssd_id": str, "year": str, "cik": str})
     res = pd.DataFrame([h1(p), h2(p), fisher(p, "COMP_UNDER_RISK", False, "H3a"),
                         fisher(p, "CRO_TO_BOARD", True, "H3b"), h4(p)])

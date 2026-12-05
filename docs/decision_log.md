@@ -174,3 +174,53 @@ One line per decision that changes the design, data or coding rules. Date it, sa
   - panel_draft.csv
   - actions_fed.csv and search_list_v2.csv
   - second_coder_texts.zip
+
+## 2026-12-04 — LLM-as-judge tool (exploratory extension; not part of the registered tests)
+- `scripts/llm_judge.py` scores a bank-year on the 11 codebook items using an LLM through OpenRouter (default `google/gemma-4-31b-it:free`).
+  - Excerpts sent: keyword-selected sentences from the proxy, proxy risk section, 10-K risk section and MD&A, up to 60k characters (20-60k across the 27 sample bank-years).
+  - Rubric: the codebook v0.3 rules, included verbatim in the script.
+  - Settings: temperature 0. Raw responses are cached together with the model that actually served each call.
+- Evidence rule: any value other than 0 or NA must come with a verbatim quote, and the quote is checked against the excerpts (fuzzy match >= 90). Values whose quote fails the check are discarded.
+- Validation design: run on the 27 reliability bank-years and report kappa per item against Maxwell's blind coding and against the frozen study coding. Planned models: Gemma 4 31B and Nemotron 3 Super 120B (free tiers).
+- Free endpoints are used for public filings only, because some hosts may train on prompts. The API key is read from an environment variable and never committed.
+- 2026-12-04 21:45 ET, model availability: Gemma 4 31B and 26B (Google AI Studio free endpoints) were rate-limited upstream, and Nemotron 3 Super is no longer free (HTTP 404). The first validation run therefore uses `nvidia/nemotron-3.5-super-vl:free` (NVIDIA host; public filings only). Gemma 4 31B is to be retried as the second model.
+
+## 2026-12-04 — Adjudication of LLM vs study disagreements (exploratory)
+- Claude made a first-pass call on all 79 model-study disagreements in the 27 reliability bank-years (outputs/tables/llm_vs_study_disagreements.xlsx).
+- Niharika reviewed them. She confirmed all 66 decided calls and resolved the 13 unclear ones: 10 to the model, 3 to the study. These are in the `Note for Claude` and `final_call` columns.
+- Final result: the model was right in 52 cases and the study in 27. COMP_OVERSIGHT: model 9, study 1.
+- This was a review of Claude's calls, not a blind independent adjudication; the paper says so.
+- The frozen panel and the registered results are not changed. Any corrected-data analysis is exploratory.
+
+## 2026-12-04 — Evaluation web app for the advisor (deliverable; not part of the tests)
+- `app/app.py` is a Streamlit app built on `scripts/tool_core.py`. It uses the same rubric, excerpt rule and quote check as `llm_judge.py`, applied to uploaded PDF, HTML or TXT documents. The user types an OpenRouter API key per session; it is never saved.
+- Output:
+  - one row per item with the score and its verbatim quote, plus a flag for whether the quote was found (scores whose quote is not found are dropped)
+  - a review status per item: "validated" only where the LLM judge reached kappa >= 0.6 against the study coding (RISK_COMMITTEE, RC_EXPERT); all other items say "human review needed"
+  - the FLAI score with a benchmark against the frozen panel (`data/reference/benchmark.csv`)
+  - CSV and JSON audit downloads
+- Tested on Huntington 2026 using a cached model response: the engine ran end to end, one unverifiable quote (F7) was dropped, and the app served locally (HTTP 200).
+- 2026-12-04 23:00 ET, app change: excerpt selection in `tool_core.py` now ranks sentences by how many rubric areas they touch and keeps the most relevant within the 60k-character cap. This is needed because a full annual report holds far more matching sentences than the cap. `llm_judge.py`, the validated study tool working on pre-extracted sections, is unchanged. App results on full annual reports are therefore not covered by the 27-bank-year validation.
+
+## 2026-12-04 — Corrected dataset becomes the main analysis (decided by Niharika)
+- Reason: this is a demonstration study for the advisor, and its goal is the most accurate picture of forward-looking activity. Validation showed that the rule-based coding under-detects (model right in 52 vs study right in 27 of 79 reviewed disagreements).
+- `scripts/build_corrected_panel.py` builds `panel_corrected_<date>.csv` from the frozen panel:
+  - The 27 reliability bank-years take the author-confirmed values.
+  - The other bank-years take the LLM judge's quote-verified value, but only for items where the model won the reviewed sample: COMP_OVERSIGHT, CRO_TO_BOARD, F7, F5, OWN_STRESS, F3, RC_EXPERT. F2, F4 and RISK_COMMITTEE keep the study values.
+  - Every changed cell is listed in `outputs/corrected/changes.csv`.
+- Tests on the corrected panel write to `outputs/corrected/`. The registered run's outputs in `outputs/tables/` stay untouched.
+- The paper reports the corrected results as main results and states in one sentence that a first, pre-registered run on the rule-based coding found no support for H1-H4.
+- CRO_TO_BOARD ruling (Niharika): a CRO who "reports quarterly to" a board committee, or participates in and informs it, with no stated reporting line = 0, as the codebook's "presents reports" rule says. Applied to Old National 2026, People's United 2016 and Popular 2016 (`final_value` column). The adjudication now reads: model right 50, study right 27, neither 2 (the two set to 0, which neither side had coded).
+
+## 2026-12-05 — Corrected run (main results)
+- LLM judge run on all 134 bank-years: 0 unparsed responses, 5 quotes failed verification and were dropped.
+- `panel_corrected_20261205.csv`: 305 cells changed (listed in outputs/corrected/changes.csv), 54 of them in COMP_OVERSIGHT.
+- Results (outputs/corrected):
+  - H1: 0.38 -> 0.66, 9 in / 1 out, p = 0.011 (Holm 0.054); Cochran's Q p = 0.012; logit year effect p = 0.005
+  - H2: unchanged, the change ran in the opposite direction
+  - H3a: n.s.
+  - H3b: OR 4.07, Fisher n.s.; Firth p = 0.049, based on 3 events
+  - H4: 2.52 vs 3.00, p = 0.15
+  - FLAI: 1.36 -> 2.17 -> 2.56
+  - FLAI_BEYOND: 0.60 -> 1.38 -> 1.41
+- The paper now reports these as main results, with the first run stated in the Method section and the abstract.

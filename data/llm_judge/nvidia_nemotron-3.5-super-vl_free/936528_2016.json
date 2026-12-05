@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"The Risk Management Committee is responsible for providing ongoing review, guidance and oversight of the Company's enterprise risk management function.\"}, \"CRO_TO_BOARD\": {\"value\": \"NA\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"COMPLIANCE\", \"quote\": \"The primary responsibility of the Regulatory Compliance Committee is to monitor compliance with all applicable laws and regulations.\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"1\", \"quote\": \"Dodd-Frank Act Stress Tests (\\\"DFAST\\\"). The Federal Reserve and the OCC have issued final rules establishing company-run annual stress tests for bank holding companies and national banks, respectively, with assets between $10 and $50 billion.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"1\", \"quote\": \"These stress tests are used to assist in the determination of whether capital is sufficient to absorb losses that could result from adverse economic conditions.\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 34597,
+ "time": "2026-12-05 00:47:14"
+}

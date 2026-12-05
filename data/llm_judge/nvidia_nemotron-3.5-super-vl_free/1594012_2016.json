@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"However the board established a separate standing Risk Oversight Committee to facilitate its risk oversight responsibilities.\"}, \"CRO_TO_BOARD\": {\"value\": \"NA\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"AUDIT\", \"quote\": \"\u2022 Investors Bancorp\u2019s compliance with legal and regulatory requirements; \u2022 The performance of Investors Bancorp\u2019s internal audit function and independent auditor; and \u2022 Investors Bancorp\u2019s system of disclosure controls\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"1\", \"quote\": \"In addition, the Risk Committee reviews new products and services proposed to be implemented by management to determine that appropriate risk identification has occurred and that controls are considered to mitigate identified risks to an acceptable level.\"}}",
+ "excerpt_chars": 24587,
+ "time": "2026-12-04 22:04:15"
+}

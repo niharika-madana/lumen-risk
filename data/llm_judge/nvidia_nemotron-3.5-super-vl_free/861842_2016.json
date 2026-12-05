@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"The Board has delegated the general responsibility for overall risk management oversight to the Risk Committee.\"}, \"CRO_TO_BOARD\": {\"value\": \"1\", \"quote\": \"In addition, the independent directors meet at least annually in executive session with Cathay Bank\u2019s Chief Risk Officer, Cathay Bank\u2019s Chief Internal Auditor, and representatives of Bancorp\u2019s independent registered public accounting firm.\"}, \"COMP_OVERSIGHT\": {\"value\": \"NA\", \"quote\": \"\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 27736,
+ "time": "2026-12-04 23:30:40"
+}

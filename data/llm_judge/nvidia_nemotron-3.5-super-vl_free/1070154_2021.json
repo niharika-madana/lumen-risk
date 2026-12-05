@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"Oversight of all aspects of enterprise risk management including cyber security and monitoring of trends within each category of risk\"}, \"CRO_TO_BOARD\": {\"value\": \"0\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"AUDIT\", \"quote\": \"Review with management of the Company's compliance program for compliance with laws and regulations;\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"1\", \"quote\": \"Assessing the Company's capital management, planning and stress testing assessment process;\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"1\", \"quote\": \"Considering risk associated with any major new Company initiatives including potential acquisitions;\"}}",
+ "excerpt_chars": 60066,
+ "time": "2026-12-05 00:25:57"
+}

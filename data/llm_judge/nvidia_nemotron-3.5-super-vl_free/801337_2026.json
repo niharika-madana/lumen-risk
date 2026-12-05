@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"0\", \"quote\": \"\"}, \"CRO_TO_BOARD\": {\"value\": \"NA\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"NA\", \"quote\": \"\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"2\", \"quote\": \"The Company has designed a detailed contingency plan in order to respond to any liquidity concerns in a prompt and comprehensive manner, including early detection of potential problems and corrective action to address liquidity stress scenarios.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"1\", \"quote\": \"Limits for earnings at risk are set for parallel ramps in interest rates over a 12-month period of up and down 100, 200, and 300 basis points, and for interest rate curve twist shocks of up and down 50 and 100 basis points.\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 20226,
+ "time": "2026-12-04 22:13:32"
+}

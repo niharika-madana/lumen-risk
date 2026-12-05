@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"The Audit and Risk Committee assists the board of directors in monitoring the effectiveness of the Company\u2019s identification and management of compliance risk, interest rate risk, liquidity risk, price risk, operational risk and financial reporting risk.\"}, \"CRO_TO_BOARD\": {\"value\": \"NA\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"AUDIT\", \"quote\": \"The Audit and Risk Committee oversees the Company\u2019s and the Bank\u2019s processes related to financial and regulatory reporting, risk identification and management, control and compliance.\"}, \"RC_EXPERT\": {\"value\": \"1\", \"quote\": \"Hyle has many years of experience in managing credit and operational risk for large banking and financial services organizations as a senior executive.\"}, \"OWN_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 29592,
+ "time": "2026-12-05 00:30:54"
+}

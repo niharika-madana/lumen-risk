@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"The Board has delegated the general responsibility for overall risk management oversight to the Risk Committee.\"}, \"CRO_TO_BOARD\": {\"value\": \"1\", \"quote\": \"The Risk Committee meets periodically with the Chief Risk Officer.\"}, \"COMP_OVERSIGHT\": {\"value\": \"NA\", \"quote\": \"\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"1\", \"quote\": \"Total CRE loans represented 273% of total risk-based capital as of December 31, 2020, and 277% as of December 31, 2019, which were within the Bank\u2019s internal limit of 400%, of total capital.\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 34122,
+ "time": "2026-12-04 23:31:41"
+}

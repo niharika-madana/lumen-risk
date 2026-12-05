@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"The Risk Committee is responsible for assisting the Board with its oversight of the Company's risk appetite, enterprise-wide risk management, compliance framework, including cyber risk, and the governance structure supporting the compliance framework.\"}, \"CRO_TO_BOARD\": {\"value\": \"NA\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"RISK\", \"quote\": \"The Risk Committee is responsible for assisting the Board with its oversight of the Company's risk appetite, enterprise-wide risk management, compliance framework, including cyber risk, and the governance structure supporting the compliance framework.\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"2\", \"quote\": \"Management uses two methodologies to manage interest rate risk: (1) an analysis of relationships between interest-earning assets and interest-bearing liabilities; and (2) an interest rate shock simulation model.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 36609,
+ "time": "2026-12-05 00:24:10"
+}

@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"In January 2015, the Board formed a committee to specifically focus on the Company's risk management.\"}, \"CRO_TO_BOARD\": {\"value\": \"NA\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"OTHER\", \"quote\": \"Our regulatory compliance function of the Company and the Bank.\"}, \"RC_EXPERT\": {\"value\": \"1\", \"quote\": \"Risk Management \u2013 held a variety of executive risk management positions at a nationally-recognized bank\"}, \"OWN_STRESS\": {\"value\": \"3\", \"quote\": \"In addition, we conduct capital stress tests as part of our annual capital planning process. The stress tests allow us to assess the impact of adverse changes in the economy and interest rates on our capital adequacy position.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"1\", \"quote\": \"overseeing and approving applicable risk metrics, including risk limits and thresholds, for each of their relevant areas of responsibility.\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"1\", \"quote\": \"In addition, we conduct capital stress tests as part of our annual capital planning process.\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 42985,
+ "time": "2026-12-05 00:26:53"
+}

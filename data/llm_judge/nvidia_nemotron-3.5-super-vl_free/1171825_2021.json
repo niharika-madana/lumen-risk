@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\n  \"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"Copies of our Corporate Governance Guidelines, the Charters of the Audit Committee, the Compensation Committee, the Nominating and Governance Committee, and the Risk Management Committee\"},\n  \"CRO_TO_BOARD\": {\"value\": \"NA\", \"quote\": \"\"},\n  \"COMP_OVERSIGHT\": {\"value\": \"NA\", \"quote\": \"\"},\n  \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"},\n  \"OWN_STRESS\": {\"value\": \"3\", \"quote\": \"Capital stress testing is a key component of CIT\u2019s capital planning process and is used to assess whether capital levels and capital actions are appropriate for CIT\u2019s risk profile.\"},\n  \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"},\n  \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"},\n  \"F4_SCEN_STRATEGY\": {\"value\": \"1\", \"quote\": \"Capital stress testing is a key component of CIT\u2019s capital planning process and is used to assess whether capital levels and capital actions are appropriate for CIT\u2019s risk profile.\"},\n  \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"},\n  \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"},\n  \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}\n}",
+ "excerpt_chars": 60001,
+ "time": "2026-12-04 23:35:17"
+}

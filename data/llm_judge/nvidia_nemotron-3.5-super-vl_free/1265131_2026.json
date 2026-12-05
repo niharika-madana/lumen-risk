@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"Our Board of Directors and the Risk Committee of the Board of Directors oversee an enterprise-wide approach to risk management, including cybersecurity risks, intended to support the achievement of organizational and strategic objectives, improve long-term organizational performance, and enhance stockholder value.\"}, \"CRO_TO_BOARD\": {\"value\": \"NA\", \"quote\": \"\"}, \"COMP_OVERSIGHT\": {\"value\": \"NA\", \"quote\": \"\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"1\", \"quote\": \"The financial components include, but are not limited to, current and projected cash flows, shock analysis and/or stress testing, and trends in appropriate balance sheet and statement of operations ratios.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"1\", \"quote\": \"Our Board of Directors and the Risk Committee are actively involved in establishing and refining our business strategy, including assessing management\u2019s appetite for risk and determining the appropriate level of overall risk for the Company.\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 45577,
+ "time": "2026-12-05 00:05:44"
+}

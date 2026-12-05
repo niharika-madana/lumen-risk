@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"0\", \"quote\": \"\"}, \"CRO_TO_BOARD\": {\"value\": \"0\", \"quote\": \"The Executive Committee meets at least quarterly with the Senior Risk Officer and other members of management and receives a comprehensive report on risk management.\"}, \"COMP_OVERSIGHT\": {\"value\": \"NA\", \"quote\": \"\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"2\", \"quote\": \"To assist in determining the adequacy of our liquidity, we perform a variety of liquidity stress tests including idiosyncratic, systemic and combined scenarios for both moderate and severe events.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"1\", \"quote\": \"Periodically, we may exceed our policy limitations, at which time management will develop plans to bring our core funding ratios back within compliance.\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 39729,
+ "time": "2026-12-05 00:18:56"
+}

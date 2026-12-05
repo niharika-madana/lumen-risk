@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"The Risk Management Committee monitors, among other things, overall enterprise risk management, credit, interest rate, liquidity and market risks.\"}, \"CRO_TO_BOARD\": {\"value\": \"1\", \"quote\": \"The Enterprise Risk Management Program is administered by the Company\u2019s Executive Vice President and Chief Risk Officer, who provides reports to the Board, the Audit Committee and the Risk Management Committee on a regular basis and other committees of the Board as needed.\"}, \"COMP_OVERSIGHT\": {\"value\": \"NA\", \"quote\": \"\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"1\", \"quote\": \"In addition, the Audit Committee, Finance Committee and Risk Management Committee have each undertaken to monitor relevant portions of the risks relating to the capital stress testing process.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 41786,
+ "time": "2026-12-05 00:58:46"
+}

@@ -1,0 +1,7 @@
+{
+ "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+ "model_served": "nvidia/nemotron-3.5-super-vl:free",
+ "raw": "{\"RISK_COMMITTEE\": {\"value\": \"1\", \"quote\": \"In particular, the Board Risk Committee is appointed by our board of directors to assist in overseeing the Company\u2019s overall risk management program.\"}, \"CRO_TO_BOARD\": {\"value\": \"1\", \"quote\": \"The Chief Risk Officer reports to the Chief Executive Officer and to the Board Risk Committee, and the Chief Internal Auditor reports directly to the Audit Committee.\"}, \"COMP_OVERSIGHT\": {\"value\": \"RISK\", \"quote\": \"including overseeing identified risk categories, such as regulatory, compliance and operational risk, as well as liquidity, market, information technology and information security risks\"}, \"RC_EXPERT\": {\"value\": \"0\", \"quote\": \"\"}, \"OWN_STRESS\": {\"value\": \"1\", \"quote\": \"reviewing and approving periodic capital and liquidity stress test assumptions, scenarios and results related to Dodd-Frank stress testing.\"}, \"F2_EMERGING\": {\"value\": \"0\", \"quote\": \"\"}, \"F3_EARLY_WARNING\": {\"value\": \"0\", \"quote\": \"\"}, \"F4_SCEN_STRATEGY\": {\"value\": \"0\", \"quote\": \"\"}, \"F5_APPETITE_FWD\": {\"value\": \"0\", \"quote\": \"\"}, \"F6_REVERSE_STRESS\": {\"value\": \"0\", \"quote\": \"\"}, \"F7_EX_ANTE\": {\"value\": \"0\", \"quote\": \"\"}}",
+ "excerpt_chars": 29840,
+ "time": "2026-12-05 00:06:48"
+}
