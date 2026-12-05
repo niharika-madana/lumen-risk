@@ -1,7 +1,0 @@
-rssd_id,bank_name,agency,action_date,action_type,entity_named,risk_related,consumer_only,terminated_prior_action,one_line_reason,source_url,coded_by
-1025309,BANK OF HAWAII CORPORATION,FED,2025-02-24,Civil Money Penalty,BANK,,,0,,https://www.federalreserve.gov/newsevents/pressreleases/enforcement20250320a.htm,NM
-1036967,CIT GROUP INC.,FED,2018-01-12,"Civil Money Penalty,  $5,200,000",HC,,,0,,https://www.federalreserve.gov/newsevents/pressreleases/enforcement20180112a.htm,NM
-2734233,"EAST WEST BANCORP, INC.",FED,2020-06-08,Civil Money Penalty,BANK,,,0,,https://www.federalreserve.gov/newsevents/pressreleases/enforcement20200609a.htm,NM
-1208184,"FIRST MIDWEST BANCORP, INC.",FED,2022-02-08,Civil Money Penalty,BANK,,,0,,https://www.federalreserve.gov/newsevents/pressreleases/enforcement20220210a.htm,NM
-1129382,"POPULAR, INC.",FED,2023-01-20,Civil Money Penalty,BANK,,,0,,https://www.federalreserve.gov/newsevents/pressreleases/enforcement20230124a.htm,NM
-2260406,WINTRUST FINANCIAL CORPORATION,FED,2019-03-25,"Civil Money Penalty,  $1,012,500",HC,,,0,,https://www.federalreserve.gov/newsevents/pressreleases/enforcement20190228a.htm,NM

@@ -165,3 +165,12 @@ One line per decision that changes the design, data or coding rules. Date it, sa
   - H3b: p = 0.22
   - H4: p = 0.14
 - No changes are to be made to the panel or tests after this point. Any further analysis is labelled exploratory.
+
+## 2026-12-04 — Repository cleanup
+- Deleted leftover working files at Niharika's request. Their content lives in the main files or in git history:
+  - automation_check_sheet(_backup).xlsx and automation_check_search_hits.xlsx (merged into automation_check_NM.xlsx)
+  - cro_to_board_adjudication.xlsx (adjudication step skipped, unused)
+  - comp_oversight_recheck.xlsx (values copied into hand_coding_prefill.xlsx)
+  - panel_draft.csv
+  - actions_fed.csv and search_list_v2.csv
+  - second_coder_texts.zip
